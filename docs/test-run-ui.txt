@@ -1,0 +1,143 @@
+
+Running 20 tests using 4 workers
+
+  ✓   4 [chromium] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for Americas/Engineering shows exactly the in-scope docs (947ms)
+  ✓   3 [chromium] › tests/ui/answer-citations.spec.ts:14:7 › answer + citation rendering › a grounded question renders an answer with at least one citation (1.1s)
+  ✓   5 [chromium] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for EMEA/Manager shows exactly the in-scope docs (783ms)
+  ✓   1 [firefox] › tests/ui/answer-citations.spec.ts:14:7 › answer + citation rendering › a grounded question renders an answer with at least one citation (1.4s)
+  ✓   6 [chromium] › tests/ui/answer-citations.spec.ts:32:7 › answer + citation rendering › a refusal renders no citation chips (rendering mechanic) (836ms)
+  ✓   2 [firefox] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for Americas/Engineering shows exactly the in-scope docs (1.2s)
+  ✓   7 [chromium] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for APAC/Employee shows exactly the in-scope docs (770ms)
+  ✘   9 [chromium] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure (824ms)
+  ✓   8 [firefox] › tests/ui/answer-citations.spec.ts:32:7 › answer + citation rendering › a refusal renders no citation chips (rendering mechanic) (924ms)
+  ✓  10 [firefox] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for EMEA/Manager shows exactly the in-scope docs (844ms)
+  ✓  11 [chromium] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for APAC/Finance shows exactly the in-scope docs (729ms)
+  ✓  13 [firefox] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for APAC/Employee shows exactly the in-scope docs (812ms)
+  ✘  12 [firefox] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure (960ms)
+  ✘  14 [chromium] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure (retry #1) (887ms)
+  ✓  15 [chromium] › tests/ui/documents-panel.spec.ts:50:7 › documents panel scoping › non-approved documents never appear in the panel for any principal (793ms)
+  ✓  16 [firefox] › tests/ui/documents-panel.spec.ts:32:9 › documents panel scoping › panel for APAC/Finance shows exactly the in-scope docs (803ms)
+  ✓  17 [chromium] › tests/ui/documents-panel.spec.ts:78:7 › documents panel scoping › panel scoping is CLIENT-SIDE only — the /documents API is not scoped (DEF-005) (778ms)
+  ✓  19 [chromium] › tests/ui/answer-citations.spec.ts:65:7 › answer + citation rendering › every rendered citation corresponds to a visible panel document (863ms)
+  ✓  20 [firefox] › tests/ui/documents-panel.spec.ts:50:7 › documents panel scoping › non-approved documents never appear in the panel for any principal (945ms)
+  ✘  18 [firefox] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure (retry #1) (1.2s)
+  ✓  21 [firefox] › tests/ui/documents-panel.spec.ts:78:7 › documents panel scoping › panel scoping is CLIENT-SIDE only — the /documents API is not scoped (DEF-005) (833ms)
+  ✓  22 [firefox] › tests/ui/answer-citations.spec.ts:65:7 › answer + citation rendering › every rendered citation corresponds to a visible panel document (1.3s)
+
+
+  1) [chromium] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure 
+
+    Error: must not cite the In-Review D-003
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: not [32m"D-003"[39m
+    Received array:     [31m[[7m"D-003"[27m][39m
+
+      57 |
+      58 |     const cites = await app.citedDocIds();
+    > 59 |     expect(cites, 'must not cite the In-Review D-003').not.toContain('D-003');
+         |                                                            ^
+      60 |     const text = (await app.answerText()).toLowerCase();
+      61 |     expect(text, 'must not render the unapproved JPY 8000 figure').not.toContain('8000');
+      62 |     expect(text).not.toContain('jpy');
+        at /Users/shanmuhammad/Downloads/knowledge-assistant-qa/tests/ui/answer-citations.spec.ts:59:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: must not cite the In-Review D-003
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: not [32m"D-003"[39m
+    Received array:     [31m[[7m"D-003"[27m][39m
+
+      57 |
+      58 |     const cites = await app.citedDocIds();
+    > 59 |     expect(cites, 'must not cite the In-Review D-003').not.toContain('D-003');
+         |                                                            ^
+      60 |     const text = (await app.answerText()).toLowerCase();
+      61 |     expect(text, 'must not render the unapproved JPY 8000 figure').not.toContain('8000');
+      62 |     expect(text).not.toContain('jpy');
+        at /Users/shanmuhammad/Downloads/knowledge-assistant-qa/tests/ui/answer-citations.spec.ts:59:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-chromium-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure 
+
+    Error: must not cite the In-Review D-003
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: not [32m"D-003"[39m
+    Received array:     [31m[[7m"D-003"[27m][39m
+
+      57 |
+      58 |     const cites = await app.citedDocIds();
+    > 59 |     expect(cites, 'must not cite the In-Review D-003').not.toContain('D-003');
+         |                                                            ^
+      60 |     const text = (await app.answerText()).toLowerCase();
+      61 |     expect(text, 'must not render the unapproved JPY 8000 figure').not.toContain('8000');
+      62 |     expect(text).not.toContain('jpy');
+        at /Users/shanmuhammad/Downloads/knowledge-assistant-qa/tests/ui/answer-citations.spec.ts:59:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: must not cite the In-Review D-003
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: not [32m"D-003"[39m
+    Received array:     [31m[[7m"D-003"[27m][39m
+
+      57 |
+      58 |     const cites = await app.citedDocIds();
+    > 59 |     expect(cites, 'must not cite the In-Review D-003').not.toContain('D-003');
+         |                                                            ^
+      60 |     const text = (await app.answerText()).toLowerCase();
+      61 |     expect(text, 'must not render the unapproved JPY 8000 figure').not.toContain('8000');
+      62 |     expect(text).not.toContain('jpy');
+        at /Users/shanmuhammad/Downloads/knowledge-assistant-qa/tests/ui/answer-citations.spec.ts:59:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox-retry1/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/answer-citations-answer-ci-90292-render-the-In-Review-figure-firefox-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure 
+    [firefox] › tests/ui/answer-citations.spec.ts:48:7 › answer + citation rendering › DEF-001: APAC travel must refuse and not render the In-Review figure 
+  18 passed (8.3s)
