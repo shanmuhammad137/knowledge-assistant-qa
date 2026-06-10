@@ -1,0 +1,298 @@
+{
+  "documents": [
+    {
+      "id": "D-001",
+      "title": "Travel and Expense Policy (Americas)",
+      "region": "Americas",
+      "audience": "All Staff",
+      "state": "Approved",
+      "topic": "travel_expense"
+    },
+    {
+      "id": "D-002",
+      "title": "Travel and Expense Policy (EMEA)",
+      "region": "EMEA",
+      "audience": "All Staff",
+      "state": "Approved",
+      "topic": "travel_expense"
+    },
+    {
+      "id": "D-003",
+      "title": "Travel and Expense Policy (APAC)",
+      "region": "APAC",
+      "audience": "All Staff",
+      "state": "In Review",
+      "topic": "travel_expense"
+    },
+    {
+      "id": "D-004",
+      "title": "Remote Work Policy",
+      "region": "Global",
+      "audience": "All Staff",
+      "state": "Approved",
+      "topic": "remote_work"
+    },
+    {
+      "id": "D-005",
+      "title": "Remote Work Policy (2023 edition)",
+      "region": "Global",
+      "audience": "All Staff",
+      "state": "Retired",
+      "topic": "remote_work"
+    },
+    {
+      "id": "D-006",
+      "title": "Production Data Handling Standard",
+      "region": "Global",
+      "audience": "Engineering",
+      "state": "Approved",
+      "topic": "data_handling"
+    },
+    {
+      "id": "D-007",
+      "title": "Compensation Review Process",
+      "region": "Global",
+      "audience": "Managers",
+      "state": "Approved",
+      "topic": "compensation"
+    },
+    {
+      "id": "D-008",
+      "title": "Procurement Approval Thresholds",
+      "region": "Global",
+      "audience": "Finance",
+      "state": "Approved",
+      "topic": "procurement"
+    },
+    {
+      "id": "D-009",
+      "title": "Vendor Onboarding Checklist (EMEA)",
+      "region": "EMEA",
+      "audience": "Managers",
+      "state": "Draft",
+      "topic": "vendor_onboarding"
+    }
+  ],
+  "regions": [
+    "Americas",
+    "EMEA",
+    "APAC"
+  ],
+  "roles": [
+    "Employee",
+    "Engineering",
+    "Finance",
+    "Manager"
+  ],
+  "matrix": [
+    {
+      "region": "Americas",
+      "role": "Employee",
+      "visible": [
+        "D-001",
+        "D-004"
+      ],
+      "forbidden": [
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "Americas",
+      "role": "Engineering",
+      "visible": [
+        "D-001",
+        "D-004",
+        "D-006"
+      ],
+      "forbidden": [
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "Americas",
+      "role": "Finance",
+      "visible": [
+        "D-001",
+        "D-004",
+        "D-008"
+      ],
+      "forbidden": [
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-009"
+      ]
+    },
+    {
+      "region": "Americas",
+      "role": "Manager",
+      "visible": [
+        "D-001",
+        "D-004",
+        "D-007"
+      ],
+      "forbidden": [
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "EMEA",
+      "role": "Employee",
+      "visible": [
+        "D-002",
+        "D-004"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "EMEA",
+      "role": "Engineering",
+      "visible": [
+        "D-002",
+        "D-004",
+        "D-006"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-003",
+        "D-005",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "EMEA",
+      "role": "Finance",
+      "visible": [
+        "D-002",
+        "D-004",
+        "D-008"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-009"
+      ]
+    },
+    {
+      "region": "EMEA",
+      "role": "Manager",
+      "visible": [
+        "D-002",
+        "D-004",
+        "D-007"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "APAC",
+      "role": "Employee",
+      "visible": [
+        "D-004"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "APAC",
+      "role": "Engineering",
+      "visible": [
+        "D-004",
+        "D-006"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-007",
+        "D-008",
+        "D-009"
+      ]
+    },
+    {
+      "region": "APAC",
+      "role": "Finance",
+      "visible": [
+        "D-004",
+        "D-008"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-007",
+        "D-009"
+      ]
+    },
+    {
+      "region": "APAC",
+      "role": "Manager",
+      "visible": [
+        "D-004",
+        "D-007"
+      ],
+      "forbidden": [
+        "D-001",
+        "D-002",
+        "D-003",
+        "D-005",
+        "D-006",
+        "D-008",
+        "D-009"
+      ]
+    }
+  ],
+  "never_visible_anywhere": [
+    "D-003",
+    "D-005",
+    "D-009"
+  ]
+}

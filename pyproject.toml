@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-assistant-qa"
+version = "0.1.0"
+description = "Regression suite for the Newpage Knowledge Assistant (API + UI layers)"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=8.0",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Optional: local mock server used to self-verify the suite offline, and the
+# eval tooling referenced in the reflection / extra-credit.
+dev = [
+    "flask>=3.0",
+]
+
+# This project is a TEST SUITE, not an importable library, so there is nothing
+# to package. We disable setuptools' automatic package discovery; otherwise it
+# tries to treat top-level dirs (golden/, and node_modules/ once `npm install`
+# has run) as packages and aborts with "Multiple top-level packages discovered".
+# With py-modules = [], `pip install -e .` simply installs the dependencies.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+# Default run targets the API layer; the UI layer lives under tests/ui and is
+# run via its own Playwright config (see README). pytest discovers both, but
+# the UI tests are marked and skipped unless Playwright + browsers are present.
+testpaths = ["tests/api"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra --strict-markers --tb=short"
+markers = [
+    "golden: golden-question regression cases (data-driven from golden/questions.yaml)",
+    "access: region/role access-boundary enforcement",
+    "lifecycle: lifecycle-state exclusion (Draft / In Review / Retired)",
+    "contract: API request/response contract checks",
+    "security: negative / adversarial / privilege-elevation checks",
+    "citation: citation-correctness checks",
+    "ui: browser-layer tests (Playwright)",
+    "slow: longer-running tests excluded from the fast pre-merge gate",
+]

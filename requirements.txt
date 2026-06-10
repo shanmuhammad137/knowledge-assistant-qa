@@ -1,0 +1,6 @@
+# API-layer dependencies (pip-only alternative to `pip install -e .`)
+pytest>=8.0
+requests>=2.31
+pyyaml>=6.0
+# Optional: reference mock used by scripts/verify_*.py
+flask>=3.0

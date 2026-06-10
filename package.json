@@ -1,0 +1,17 @@
+{
+  "name": "knowledge-assistant-qa-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UI-layer Playwright tests for the Knowledge Assistant",
+  "scripts": {
+    "test:ui": "playwright test",
+    "test:ui:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "fixtures": "python3 scripts/export_fixtures.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^25.9.2",
+    "typescript": "^5.5.0"
+  }
+}

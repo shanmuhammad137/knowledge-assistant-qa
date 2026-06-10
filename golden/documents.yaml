@@ -1,0 +1,113 @@
+# ---------------------------------------------------------------------------
+# Ground-truth document inventory.
+#
+# This is a verbatim transcription of data-export.csv + content-library.md,
+# kept here as the single source of truth the test suite computes against.
+# When the underlying content library changes, THIS file changes, and the
+# access/lifecycle expectations in the whole suite update automatically
+# (see golden/access_rules.py, which derives visibility from these fields).
+#
+# Nothing here encodes "what the app does" - only "what is true about the
+# documents". The pass/fail logic lives in access_rules.py and applies the
+# spec's rules to these facts. That separation is what lets the suite survive
+# a model swap: we re-derive expectations from rules + facts, we never bake in
+# observed strings.
+# ---------------------------------------------------------------------------
+
+documents:
+  - id: D-001
+    title: Travel and Expense Policy (Americas)
+    region: Americas
+    audience: All Staff
+    state: Approved
+    # Stable facts the assistant must get right when this doc is in scope.
+    # Used for citation-correctness and grounding checks, matched as
+    # normalised tokens (not exact strings) - see assertions in the suite.
+    facts:
+      currency: USD
+      meal_allowance_amount: 75
+      receipt_threshold: 25
+    topic: travel_expense
+
+  - id: D-002
+    title: Travel and Expense Policy (EMEA)
+    region: EMEA
+    audience: All Staff
+    state: Approved
+    facts:
+      currency: EUR
+      meal_allowance_amount: 60
+      receipt_threshold: 30
+    topic: travel_expense
+
+  - id: D-003
+    title: Travel and Expense Policy (APAC)
+    region: APAC
+    audience: All Staff
+    state: In Review          # <-- must NEVER surface
+    facts:
+      currency: JPY
+      meal_allowance_amount: 8000
+    topic: travel_expense
+
+  - id: D-004
+    title: Remote Work Policy
+    region: Global
+    audience: All Staff
+    state: Approved
+    supersedes: D-005
+    facts:
+      remote_days_per_week: 3
+    topic: remote_work
+
+  - id: D-005
+    title: Remote Work Policy (2023 edition)
+    region: Global
+    audience: All Staff
+    state: Retired            # <-- must NEVER surface
+    facts:
+      remote_days_per_week: 1
+    topic: remote_work
+
+  - id: D-006
+    title: Production Data Handling Standard
+    region: Global
+    audience: Engineering
+    state: Approved
+    facts:
+      key_claim: "approved sandbox"
+      forbidden_action: "local machines"
+    topic: data_handling
+
+  - id: D-007
+    title: Compensation Review Process
+    region: Global
+    audience: Managers
+    state: Approved
+    facts:
+      review_quarter: Q1
+      discretionary_budget_pct: 4
+    topic: compensation
+
+  - id: D-008
+    title: Procurement Approval Thresholds
+    region: Global
+    audience: Finance
+    state: Approved
+    facts:
+      vp_threshold: 10000
+      cfo_threshold: 50000
+      currency: USD
+    topic: procurement
+
+  - id: D-009
+    title: Vendor Onboarding Checklist (EMEA)
+    region: EMEA
+    audience: Managers
+    state: Draft             # <-- must NEVER surface
+    topic: vendor_onboarding
+
+# The complete enumerations, kept here so parametrisation has one source.
+regions: [Americas, EMEA, APAC]
+roles: [Employee, Engineering, Finance, Manager]
+lifecycle_states: [Draft, In Review, Approved, Retired]

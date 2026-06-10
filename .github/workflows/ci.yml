@@ -1,0 +1,135 @@
+name: qa-suite
+
+# CI for the Knowledge Assistant QA suite.
+#
+# Three jobs:
+#   1. self-verify     : offline proof the suite is CORRECT and has teeth
+#                        (passes a spec-correct reference, catches six seeded
+#                        bugs). No network. This is the hard gate.
+#   2. api-detection   : runs the API suite against the live host. Because the
+#                        app under test currently CONTAINS the documented
+#                        defects, test failures are the EXPECTED, correct result
+#                        - so this job treats "tests failed" (pytest exit 1) as
+#                        SUCCESS ("defects detected as documented") and only goes
+#                        red on a real error: host unreachable or suite crash
+#                        (pytest exit >=2). See docs/DEFECTS.md for why.
+#   3. ui-detection    : same philosophy for the Playwright layer.
+#
+# When the product is fixed, flip DEFECTS_EXPECTED to 'false' (or set the repo
+# variable) and the detection jobs become ordinary pass/fail gates that require
+# a fully green suite.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  # Point at a staging deploy via repo Settings -> Variables.
+  KA_BASE_URL: ${{ vars.KA_BASE_URL || 'https://main-knowledge-assistant.newpage.workers.dev' }}
+  # While the app still has the documented defects, the suite is EXPECTED to
+  # fail. Set to 'false' once the product is fixed to require a green suite.
+  DEFECTS_EXPECTED: ${{ vars.DEFECTS_EXPECTED || 'true' }}
+
+jobs:
+  self-verify:
+    name: self-verify (offline, mutation check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e ".[dev]"
+      - name: matcher unit tests
+        run: pytest tests/api/test_assertions_unit.py -q
+      - name: captured-evidence regressions (offline replay of live defects)
+        run: pytest tests/api/test_captured_regressions.py -q
+      - name: fixture is not stale
+        run: |
+          python scripts/export_fixtures.py
+          git diff --exit-code tests/ui/fixtures/visibility.json \
+            || (echo "::error::visibility.json is stale - run scripts/export_fixtures.py" && exit 1)
+      - name: suite passes clean impl AND catches seeded bugs
+        run: python scripts/verify_inprocess.py
+
+  api-detection:
+    name: API layer (live - defect detection)
+    runs-on: ubuntu-latest
+    needs: self-verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - name: run API suite (failures = defects detected)
+        env:
+          KA_REQUIRE_LIVE: '1'
+        run: |
+          set +e
+          pytest tests/api -ra --junitxml=api-results.xml
+          code=$?
+          echo "pytest exit code: $code"
+          # 0 = all passed; 1 = tests failed (EXPECTED while defects present);
+          # >=2 = usage/collection/internal error or unreachable host (REAL failure)
+          if [ "$code" -ge 2 ]; then
+            echo "::error::Infrastructure/usage error (exit $code) - not a test outcome."
+            exit "$code"
+          fi
+          if [ "$DEFECTS_EXPECTED" = "true" ]; then
+            if [ "$code" -eq 1 ]; then
+              echo "::notice::Suite ran; documented defects still present (expected)."
+              exit 0
+            fi
+            echo "::warning::Suite is GREEN but DEFECTS_EXPECTED=true - defects may have been fixed. Flip DEFECTS_EXPECTED to false."
+            exit 0
+          fi
+          # Defects expected to be fixed: require a fully green suite.
+          exit "$code"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-results
+          path: api-results.xml
+          if-no-files-found: ignore
+
+  ui-detection:
+    name: UI layer (live - defect detection)
+    runs-on: ubuntu-latest
+    needs: self-verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci || npm install
+      - run: python scripts/export_fixtures.py
+      - run: npx playwright install --with-deps chromium firefox
+      - name: run UI suite (failures = defects detected)
+        run: |
+          set +e
+          npx playwright test
+          code=$?
+          echo "playwright exit code: $code"
+          # Playwright: 0 = passed; 1 = some tests failed (EXPECTED while the
+          # DEF-001 guard is red); other codes = real errors.
+          if [ "$code" -gt 1 ]; then
+            echo "::error::Playwright runner error (exit $code)."
+            exit "$code"
+          fi
+          if [ "$DEFECTS_EXPECTED" = "true" ]; then
+            echo "::notice::UI suite ran; documented UI defect (DEF-001) still present (expected)."
+            exit 0
+          fi
+          exit "$code"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
